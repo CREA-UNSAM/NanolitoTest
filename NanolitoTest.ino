@@ -46,12 +46,26 @@ void readSensors()
 }
 
 void setup() {
+  pinMode(MOTOR_L_IN1, OUTPUT);
+  pinMode(MOTOR_L_IN2, OUTPUT);
+
+  pinMode(MOTOR_R_IN1, OUTPUT);
+  pinMode(MOTOR_R_IN2, OUTPUT);
+  pinMode(LED_02, OUTPUT);
+
+  ledcAttach(MOTOR_L_PWM, 20000, 8);
+  ledcAttach(MOTOR_R_PWM, 20000, 8);
+
   for(int i{0}; i < N_SENSORES; i++)
     pinMode(sensorPins[i], INPUT);
 
   Serial.begin(9600);
 
+  digitalWrite(LED_02, HIGH);
 }
+
+bool status = true;
+unsigned long 
 
 void loop() {
 
